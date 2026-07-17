@@ -144,5 +144,17 @@ public class ShainController {
 		// 更新後は、社員一覧画面にリダイレクトする
 		return "redirect:/shain/ichiran";
 	}
+	
+	/**
+	 * 社員情報の削除処理を行うメソッド
+	 */
+	@GetMapping("/shain/sakujo")
+	public String sakujo(Integer shainId) {
+		
+		// 社員情報を削除する
+		shainRepository.deleteById(shainId);
+		// 削除後は、社員一覧画面にリダイレクトする
+		return "redirect:/shain/ichiran";
+	}
 		
 }
