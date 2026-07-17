@@ -13,6 +13,19 @@ import jakarta.persistence.Table;
 @Entity
 @Table(name = "busho")
 public class Busho {
+	/**
+	 * デフォルトコンストラクタ（JPAエンティティに必須）
+	 */
+	public Busho() {
+	}
+
+	/**
+	 * コンストラクタ
+	 */
+	public Busho(Integer bushoId) {
+		this.bushoId = bushoId;
+	}
+	
 	@Id
 	@GeneratedValue(strategy = GenerationType.IDENTITY)
 	private Integer bushoId; // 部署ID

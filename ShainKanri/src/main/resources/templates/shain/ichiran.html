@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>社員一覧</title>
+</head>
+<body>
+	<h1>社員一覧</h1>
+	<table border="1">
+		<tr>
+			<th>氏名</th>
+			<th>部署</th>
+			<th>役職</th>
+		</tr>
+		<tr th:each="shain : ${shainList}">
+            <td th:text="${shain.shainMei}"></td>
+            <td th:text="${shain.busho?.bushoMei}"></td>
+            <td th:text="${shain.yakushoku}"></td>
+		</tr>
+	</table>
+</body>
+</html>

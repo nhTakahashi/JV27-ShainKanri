@@ -34,6 +34,14 @@ public class Shain {
 	@JoinColumn(name = "busho_id")
 	private Busho busho; // 部署情報を保持するフィールド
 	
+	public Busho getBusho() {
+		return busho;
+	}
+
+	public void setBusho(Busho busho) {
+		this.busho = busho;
+	}
+
 	@Column(name = "yakushoku", nullable = true)
 	private String yakushoku; // 役職 nullable = trueに設定することで、役職が未設定の場合でもエラーにならないようにする
 	
