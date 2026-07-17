@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>社員情報更新</title>
+</head>
+<body>
+	<h1>社員情報更新</h1>
+    <p><a href="/shain/ichiran">社員一覧に戻る</a></p>
+    <form action="/shain/henko" method="post">
+        <input type="hidden" name="shainId" th:value="${shain.shainId}">
+        <label for="shainMei">氏名:</label>
+        <input type="text" id="shainMei" name="shainMei" th:value="${shain.shainMei}" required><br><br>
+        <label for="mailAddress">メールアドレス:</label>
+        <input type="email" id="mailAddress" name="mailAddress" th:value="${shain.mailAddress}" required><br><br>
+        <label for="password">パスワード:</label>
+        <input type="password" id="password" name="password" th:value="${shain.password}" required><br><br>
+        <label for="bushoId">部署:</label>
+        <select id="bushoId" name="bushoId" required>
+            <option value="">-- 選択してください --</option>
+            <option th:each="busho : ${bushoList}" th:value="${busho.bushoId}" th:text="${busho.bushoMei}"
+                th:selected="${busho.bushoId} == ${shain.busho?.bushoId}"></option>
+        </select>
+        <br><br>
+
+        <label for="yakushoku">役職:</label>
+        <input type="text" id="yakushoku" name="yakushoku" th:value="${shain.yakushoku}"><br><br>
+        <label for="nyushaBi">入社日:</label>
+        <input type="date" id="nyushaBi" name="nyushaBi" th:value="${shain.nyushaBi}">
+        <br><br>
+        <label for="kyuuyo">給与:</label>
+        <input type="number" id="kyuuyo" name="kyuuyo" step="1" th:value="${shain.kyuuyo}"><br><br>
+        <input type="submit" value="更新">
+    </form>
+</body>
+</html>

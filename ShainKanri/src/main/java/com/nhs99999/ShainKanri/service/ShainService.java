@@ -43,4 +43,24 @@ public class ShainService {
 		shain.setKyuuyo(form.getKyuuyo());
 		shainRepository.save(shain);
 	}
+	
+	/**
+	 * 社員情報を更新する
+	 * @param shain 更新する社員情報
+	 */
+	@Transactional
+	public void update(Integer shainId, ShainForm form) {
+		Shain shain = new Shain();
+		shain.setShainId(shainId);
+		shain.setShainMei(form.getShainMei());
+		shain.setMailAddress(form.getMailAddress());
+		shain.setPassword(form.getPassword());
+		shain.setBusho(form.getBushoId() != null ? new Busho(form
+				.getBushoId()) : null);
+		shain.setYakushoku(form.getYakushoku());
+		shain.setNyushaBi(form.getNyushaBi());
+		shain.setKyuuyo(form.getKyuuyo());
+		
+		shainRepository.save(shain);
+	}
 }

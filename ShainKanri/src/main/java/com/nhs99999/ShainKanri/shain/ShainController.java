@@ -98,4 +98,51 @@ public class ShainController {
 		// 登録後は、社員一覧画面にリダイレクトする
 		return "redirect:/shain/ichiran";
 	}
+	
+	/**
+	 * 社員情報の詳細画面を表示するメソッド
+	 */
+	@GetMapping("/shain/henko")
+	public String henko(Model model, Integer shainId) {
+		// 社員情報を取得する
+		Shain shain = shainRepository.findById(shainId).orElse(null);
+		if (shain == null) {
+			// 社員情報が存在しない場合は、一覧画面にリダイレクトする
+			return "redirect:/shain/ichiran";
+		}
+		// モデルに社員情報を追加する
+		model.addAttribute("shain", shain);
+		// 部署リストを画面に渡す
+		List<Busho> bushoList = bushoRepository.findAll();
+		model.addAttribute("bushoList", bushoList);
+		// 社員情報の詳細画面を表示する
+		return "shain/henko";
+	}
+	
+	/**
+	 * 社員情報の更新処理を行うメソッド
+	 */
+	@PostMapping("/shain/henko")
+	public String henko(Model model, @Valid ShainForm form, BindingResult result, Integer shainId) {
+		// 部署リストを画面に渡す
+		List<Busho> bushoList = bushoRepository.findAll(); // 部署
+		model.addAttribute("bushoList", bushoList);
+		// バリデーションエラーがある場合は、詳細画面に戻す
+		if (result.hasErrors()) {
+			// 社員情報を取得する
+			Shain shain = shainRepository.findById(shainId).orElse(null);
+			if (shain == null) {
+				// 社員情報が存在しない場合は、一覧画面にリダイレクトする
+				return "redirect:/shain/ichiran";
+			}
+			// モデルに社員情報を追加する
+			model.addAttribute("shain", shain);
+			return "shain/henko";
+		}
+		// 社員情報を更新する
+		shainService.update(shainId, form);
+		// 更新後は、社員一覧画面にリダイレクトする
+		return "redirect:/shain/ichiran";
+	}
+		
 }
