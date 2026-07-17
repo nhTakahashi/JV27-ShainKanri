@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>社員登録</title>
+</head>
+<body>
+	<h1>社員登録</h1>
+    <form action="/shain/touroku" method="post">
+        <label for="shainMei">氏名:</label>
+        <input type="text" id="shainMei" name="shainMei" required><br><br>
+		<label for="mailAddress">メールアドレス:</label>
+        <input type="email" id="mailAddress" name="mailAddress" required><br><br>
+		<label for="password">パスワード:</label>
+        <input type="password" id="password" name="password" required><br><br>
+        <label for="bushoId">部署:</label>
+        <select id="bushoId" name="bushoId" required>
+            <option value="">-- 選択してください --</option>
+            <option th:each="busho : ${bushoList}" th:value="${busho.bushoId}" th:text="${busho.bushoMei}"></option>
+        </select>
+		<br><br>
+
+        <label for="yakushoku">役職:</label>
+        <input type="text" id="yakushoku" name="yakushoku"><br><br>
+		<label for="nyushaBi">入社日:</label>
+        <input type="date" id="nyushaBi" name="nyushaBi">
+		<br><br>
+		<label for="kyuyo">給与:</label>
+        <input type="number" id="kyuyo" name="kyuyo" step="1"><br><br>
+        <input type="submit" value="登録">
+    </form>
+</body>
+</html>

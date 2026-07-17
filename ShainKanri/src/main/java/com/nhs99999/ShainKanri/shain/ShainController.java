@@ -10,7 +10,9 @@ import org.springframework.validation.BindingResult;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PostMapping;
 
+import com.nhs99999.ShainKanri.entity.Busho;
 import com.nhs99999.ShainKanri.entity.Shain;
+import com.nhs99999.ShainKanri.repository.BushoRepository;
 import com.nhs99999.ShainKanri.repository.ShainRepository;
 import com.nhs99999.ShainKanri.service.ShainService;
 
@@ -27,16 +29,21 @@ public class ShainController {
 	 * 社員リポジトリ
 	 */
 	private final ShainRepository shainRepository;
+	/**
+	 * 部署リポジトリ
+	 */
+	private final BushoRepository bushoRepository;
 	
 	/**
 	 * コンストラクタでShainServiceとShainRepositoryを注入する
 	 * @param shainService 社員情報のサービスクラス
 	 * @param shainRepository 社員情報のリポジトリ
 	 */
-	public ShainController(ShainService shainService, ShainRepository shainRepository)
+	public ShainController(ShainService shainService, ShainRepository shainRepository, BushoRepository bushoRepository)
 	{
 		this.shainService = shainService;
 		this.shainRepository = shainRepository;
+		this.bushoRepository = bushoRepository;
 	}
 	
 	/**
@@ -63,6 +70,9 @@ public class ShainController {
 	public String touroku(Model model) {
 		// 新しいShainFormオブジェクトを作成してモデルに追加する
 		model.addAttribute("shainForm", new ShainForm());
+		// 部署リストを画面に渡す
+		List<Busho> bushoList = bushoRepository.findAll(); // 部署情報を取得する処理に置き換える
+		model.addAttribute("bushoList", bushoList);
 		// 社員情報の登録画面を表示する
 		return "shain/touroku";
 	}
@@ -73,7 +83,12 @@ public class ShainController {
 	 * @return 登録後の画面遷移先
 	 */
 	@PostMapping("/shain/touroku")
-	public String touroku(@Valid ShainForm form, BindingResult result) {
+	public String touroku(Model model, @Valid ShainForm form, BindingResult result) {
+
+		// 部署リストを画面に渡す
+		List<Busho> bushoList = bushoRepository.findAll(); // 部署情報を取得する処理に置き換える
+		model.addAttribute("bushoList", bushoList);
+		
 		if (result.hasErrors()) {
 			// バリデーションエラーがある場合は、登録画面に戻す
 			return "shain/touroku";

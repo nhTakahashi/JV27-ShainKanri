@@ -3,6 +3,7 @@ package com.nhs99999.ShainKanri.shain;
 import java.time.LocalDate;
 
 import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.NotNull;
 
 /**
  * 社員情報のフォームクラス
@@ -16,7 +17,7 @@ public class ShainForm {
 	private String password; // パスワード
 	private Integer bushoId; // 部署ID
 	private String yakushoku; // 役職
-	@NotBlank(message = "入社日は必須です")
+	@NotNull(message = "入社日は必須です")
 	private LocalDate nyushaBi; // 入社日
 	private Integer kyuuyo; // 給与
 	
@@ -55,6 +56,8 @@ public class ShainForm {
 	}
 	public void setNyushaBi(LocalDate nyushaBi) {
 		this.nyushaBi = nyushaBi;
+		// 入社日を文字列からLocalDateに変換して設定する
+		//this.nyushaBi = LocalDate.parse(nyushaBi);
 	}
 	public Integer getKyuuyo() {
 		return kyuuyo;
