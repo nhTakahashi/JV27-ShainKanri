@@ -121,43 +121,49 @@
 					</execution>
 				</executions>
 			</plugin>
-			<!-- Eclipse m2e 用：インクリメンタルビルドエラー抑制 -->
-			<plugin>
-				<groupId>org.eclipse.m2e</groupId>
-				<artifactId>lifecycle-mapping</artifactId>
-				<version>1.0.0</version>
-				<configuration>
-					<lifecycleMappingMetadata>
-						<pluginExecutions>
-							<pluginExecution>
-								<pluginExecutionFilter>
-									<groupId>org.springframework.boot</groupId>
-									<artifactId>spring-boot-maven-plugin</artifactId>
-									<versionRange>[0,)</versionRange>
-									<goals>
-										<goal>repackage</goal>
-										<goal>build-info</goal>
-									</goals>
-								</pluginExecutionFilter>
-								<action><ignore/></action>
-							</pluginExecution>
-							<pluginExecution>
-								<pluginExecutionFilter>
-									<groupId>org.apache.maven.plugins</groupId>
-									<artifactId>maven-jar-plugin</artifactId>
-									<versionRange>[0,)</versionRange>
-									<goals>
-										<goal>jar</goal>
-										<goal>default-jar</goal>
-									</goals>
-								</pluginExecutionFilter>
-								<action><ignore/></action>
-							</pluginExecution>
-						</pluginExecutions>
-					</lifecycleMappingMetadata>
-				</configuration>
-			</plugin>
 		</plugins>
+		<!-- Eclipse m2e 用：インクリメンタルビルドエラー抑制
+		     ※ lifecycle-mapping は実際のビルド処理を持たない m2e 専用メタデータのため、
+		        通常の <plugins> ではなく <pluginManagement> の中に置く必要がある。 -->
+		<pluginManagement>
+			<plugins>
+				<plugin>
+					<groupId>org.eclipse.m2e</groupId>
+					<artifactId>lifecycle-mapping</artifactId>
+					<version>1.0.0</version>
+					<configuration>
+						<lifecycleMappingMetadata>
+							<pluginExecutions>
+								<pluginExecution>
+									<pluginExecutionFilter>
+										<groupId>org.springframework.boot</groupId>
+										<artifactId>spring-boot-maven-plugin</artifactId>
+										<versionRange>[0,)</versionRange>
+										<goals>
+											<goal>repackage</goal>
+											<goal>build-info</goal>
+										</goals>
+									</pluginExecutionFilter>
+									<action><ignore/></action>
+								</pluginExecution>
+								<pluginExecution>
+									<pluginExecutionFilter>
+										<groupId>org.apache.maven.plugins</groupId>
+										<artifactId>maven-jar-plugin</artifactId>
+										<versionRange>[0,)</versionRange>
+										<goals>
+											<goal>jar</goal>
+											<goal>default-jar</goal>
+										</goals>
+									</pluginExecutionFilter>
+									<action><ignore/></action>
+								</pluginExecution>
+							</pluginExecutions>
+						</lifecycleMappingMetadata>
+					</configuration>
+				</plugin>
+			</plugins>
+		</pluginManagement>
 	</build>
 
 </project>
